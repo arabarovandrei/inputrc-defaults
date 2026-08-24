@@ -1,0 +1,17 @@
+{
+  "inputrc": {
+    "history_size": 10000,
+    "bell_style": "none",
+    "enable_bracketed_paste": true
+  },
+  "install": {
+    "backup_suffix": ".bak",
+    "target": "~/.inputrc",
+    "config_target": "~/.config/inputrc-defaults/settings.json"
+  },
+  "keys": {
+    "history_backward": "up",
+    "history_forward": "down",
+    "reverse_search": "ctrl-r"
+  }
+}
