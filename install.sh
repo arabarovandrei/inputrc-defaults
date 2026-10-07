@@ -10,15 +10,17 @@ usage() {
 Usage: ./install.sh [options]
 
 Options:
-  --dry-run       show what would change
-  --target PATH   inputrc destination (default: ~/.inputrc)
-  -h, --help      show this help
+  --dry-run             show what would change
+  --target PATH         inputrc destination (default: ~/.inputrc)
+  --config-target PATH  settings destination (default: ~/.config/inputrc-defaults/settings.json)
+  -h, --help            show this help
 USAGE
 }
 
 main() {
   local dry_run=0
   local target="$HOME/.inputrc"
+  local config_target="$HOME/.config/inputrc-defaults/settings.json"
 
   while (($# > 0)); do
     case "$1" in
@@ -28,6 +30,10 @@ main() {
       --target)
         shift
         target="${1:?--target needs a path}"
+        ;;
+      --config-target)
+        shift
+        config_target="${1:?--config-target needs a path}"
         ;;
       -h|--help)
         usage
@@ -43,8 +49,11 @@ main() {
   done
 
   target="$(expand_path "$target")"
+  config_target="$(expand_path "$config_target")"
+
   validate_json "$script_dir/config/defaults.json"
   install_file "$script_dir/.inputrc" "$target" ".bak" "$dry_run"
+  install_file "$script_dir/config/defaults.json" "$config_target" ".bak" "$dry_run"
 
   if [[ "$dry_run" == "1" ]]; then
     printf 'dry run complete\n'
