@@ -17,7 +17,7 @@ pass() {
   printf 'ok: %s\n' "$*"
 }
 
-for script in "$root/install.sh" "$root/lib/blocks.sh" "$root/tests/check.sh"; do
+for script in "$root/install.sh" "$root/lib/blocks.sh" "$root/tests/check.sh" "$root/tests/test_dry_run.sh"; do
   bash -n "$script"
 done
 pass "bash syntax"
@@ -57,5 +57,8 @@ pass "install and backup"
 "$root/install.sh" --target "$tmp/inputrc" --config-target "$tmp/settings.json" >/dev/null 2>&1
 cmp -s "$root/.inputrc" "$tmp/inputrc" || fail "second install changed inputrc"
 pass "idempotent install"
+
+"$root/tests/test_dry_run.sh" >/dev/null
+pass "dry run regression"
 
 printf 'all checks passed\n'
